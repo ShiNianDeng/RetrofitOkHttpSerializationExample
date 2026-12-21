@@ -4,6 +4,7 @@ import com.lxc.retrofitokhttpserializationexample.data.model.User
 import kotlinx.coroutines.suspendCancellableCoroutine
 import okhttp3.Call
 import okhttp3.Callback
+import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
 import org.json.JSONObject
@@ -30,8 +31,9 @@ class ApiService(private val client: OkHttpClient = NetworkClient.okHttpClient) 
         return client.newCall(request).awaitAndParse { jsonString ->
             // 第 8 步：数据解析 (使用 JSONObject 手动解析示例)
             val jsonObject = JSONObject(jsonString)
+            val userId = if (jsonObject.has("userId")) jsonObject.optInt("userId") else jsonObject.optInt("id")
             User(
-                userId = jsonObject.optInt("userId"),
+                userId = userId,
                 id = jsonObject.optInt("id"),
                 title = jsonObject.optString("title"),
                 body = jsonObject.optString("body")
