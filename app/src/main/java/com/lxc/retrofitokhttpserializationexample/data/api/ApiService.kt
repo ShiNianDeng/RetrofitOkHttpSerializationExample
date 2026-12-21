@@ -1,5 +1,6 @@
 package com.lxc.retrofitokhttpserializationexample.data.api
 
+
 import com.lxc.retrofitokhttpserializationexample.data.model.User
 import kotlinx.coroutines.suspendCancellableCoroutine
 import okhttp3.Call
@@ -84,4 +85,4 @@ private suspend fun <T> Call.awaitAndParse(parse: (String) -> T): T {
             }
         })
     }
-}
+

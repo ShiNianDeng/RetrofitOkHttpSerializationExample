@@ -1,5 +1,6 @@
 package com.lxc.retrofitokhttpserializationexample.data.api
 
+
 import com.lxc.retrofitokhttpserializationexample.data.interceptor.AuthInterceptor
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
@@ -29,4 +30,4 @@ object NetworkClient {
             .addInterceptor(AuthInterceptor())
             .build()
     }
-}
+

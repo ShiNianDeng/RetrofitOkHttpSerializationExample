@@ -1,25 +1,25 @@
 package com.lxc.retrofitokhttpserializationexample.practice.step2_okhttp
 
+
 import com.lxc.retrofitokhttpserializationexample.data.interceptor.AuthInterceptor
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.suspendCancellableCoroutine
 import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.MediaType.Companion.toMediaType
+
 import okhttp3.OkHttpClient
-import okhttp3.Request
-import okhttp3.RequestBody.Companion.toRequestBody
-import okhttp3.Response
 import org.junit.Test
+
 import java.io.IOException
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import kotlin.coroutines.resumeWithException
 
-/**
- * 对应路线中的第 2 ~ 7 步：OkHttp 核心组件与请求练习
- */
+
+
 class OkHttpPracticeTest {
+
 
 //    private val loggingInterceptor = HttpLoggingInterceptor { message ->
 //        println(message)
@@ -133,7 +133,8 @@ class OkHttpPracticeTest {
             .build()
         val response = client.newCall(request).execute()
         println("POST 请求完成 (状态码 ${response.code}):\n${response.body.string()}")
-    }
+
+
 
     /**
      * 任务 1：超时配置 (Timeout Configurations)
